@@ -12,6 +12,7 @@ services:
     build: .
     image: hockeyteam-tracker:local
     container_name: hockeyteam-tracker
+    user: "${PUID:-1000}:${PGID:-1000}"   # Linux: your user and group IDs if they aren't 1000
     restart: unless-stopped
     environment:
       - TZ=${TZ:-America/New_York}   # the Page Update time uses this time zone
@@ -32,6 +33,7 @@ services:
     build: .
     image: hockeyteam-tracker:local
     container_name: hockeyteam-tracker-config
+    user: "${PUID:-1000}:${PGID:-1000}"
     restart: unless-stopped
     environment:
       - TZ=${TZ:-America/New_York}

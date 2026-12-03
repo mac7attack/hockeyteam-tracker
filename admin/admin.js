@@ -95,7 +95,7 @@
     try {
       const teamChanged = saved.team !== $('team').value;
       ({ config: saved } = await api('/api/config', { team: $('team').value, updateHour: Number($('hour').value) }));
-      message(teamChanged ? 'Saved. The stats page is refreshing for the new team (about 15–60 seconds).' : `Saved. The stats page refreshes daily at ${hourLabel(saved.updateHour)}.`, 'ok');
+      message(teamChanged ? 'Saved. The stats page is refreshing for the new team (usually within 20 seconds).' : `Saved. The stats page refreshes daily at ${hourLabel(saved.updateHour)}.`, 'ok');
       poll(true);
     } catch (err) {
       message(err.message, 'err');
