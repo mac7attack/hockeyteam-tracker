@@ -1,0 +1,12 @@
+# Your settings, cached data and logs. Never commit these.
+data/*
+!data/.gitkeep
+
+# Personal Docker Compose overrides and environment values
+compose.override.yaml
+.env
+
+# Personal words that must never appear in committed files (see CLAUDE.md)
+.privacy-terms
+
+node_modules/

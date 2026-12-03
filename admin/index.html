@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hockey Team Tracker · Settings</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <img id="logo" src="" alt="" width="56" height="56" hidden />
+      <div>
+        <h1>Hockey Team Tracker</h1>
+        <p class="sub">Settings · this page only opens on this computer</p>
+      </div>
+    </header>
+
+    <form id="form" class="card" novalidate>
+      <div class="field">
+        <label for="team">Team</label>
+        <div class="team-row">
+          <select id="team" required>
+            <option value="">Choose a team…</option>
+          </select>
+          <div class="swatches" id="swatches" aria-label="Team colors">
+            <span class="swatch" data-i="0"><span class="chip"></span><code></code></span>
+            <span class="swatch" data-i="1"><span class="chip"></span><code></code></span>
+            <span class="swatch" data-i="2"><span class="chip"></span><code></code></span>
+          </div>
+        </div>
+        <p class="help">The stats page shows this team’s stats and switches to its three colors.</p>
+      </div>
+
+      <div class="field">
+        <label for="hour">Page Update time</label>
+        <select id="hour"></select>
+        <p class="help">The stats page refreshes once a day at this time. If the computer is off then, it refreshes as soon as it’s back.</p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="save">Save</button>
+        <button type="button" id="refresh">Refresh now</button>
+        <a id="site-link" href="#" target="_blank" rel="noopener" hidden>Open stats page ↗</a>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="card status">
+      <h2>Last refresh</h2>
+      <dl id="status"></dl>
+    </section>
+  </main>
+  <script src="theme.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

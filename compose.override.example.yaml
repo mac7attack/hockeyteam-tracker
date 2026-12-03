@@ -1,0 +1,19 @@
+# Copy this file to compose.override.yaml (Docker Compose loads it automatically)
+# when cloudflared reaches the stats page over a Docker network instead of a host port.
+#
+# 1. Replace my_tunnel_network with the Docker network your cloudflared container uses
+#    (see: docker inspect <cloudflared container> --format "{{json .NetworkSettings.Networks}}").
+# 2. In Cloudflare, point your public hostname to: HTTP  hockeyteam-tracker:8080
+# Never route the config service (hockeyteam-tracker-config) through the tunnel.
+services:
+  tracker:
+    ports: !reset []   # no host port: only cloudflared can reach the stats page
+    networks:
+      - default
+      - tunnel
+    # The tracker needs outbound internet for the NHL, ESPN and YouTube data; the default network provides it.
+
+networks:
+  tunnel:
+    name: my_tunnel_network
+    external: true

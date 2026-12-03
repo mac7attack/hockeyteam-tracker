@@ -1,0 +1,52 @@
+# hockeyteam-tracker: two containers from one image.
+#   tracker - the public stats page, plus the daily data refresh.
+#   config  - the configuration page, published on this computer's localhost only.
+# Settings and data live in ./data (config.json is created by the configuration page).
+#
+# Using a Cloudflare tunnel instead of a host port? Copy compose.override.example.yaml
+# to compose.override.yaml and set your tunnel's Docker network there.
+name: hockeyteam-tracker
+
+services:
+  tracker:
+    build: .
+    image: hockeyteam-tracker:local
+    container_name: hockeyteam-tracker
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-America/New_York}   # the Page Update time uses this time zone
+      - APP=server
+      - PORT=8080
+    volumes:
+      - ./data:/data
+    ports:
+      - "${SITE_PORT:-8089}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+
+  config:
+    build: .
+    image: hockeyteam-tracker:local
+    container_name: hockeyteam-tracker-config
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-America/New_York}
+      - APP=admin
+      - PORT=8095
+      - BIND=0.0.0.0
+      - SITE_URL=${SITE_URL:-http://localhost:8089}   # shown as a link on the configuration page
+    volumes:
+      - ./data:/data
+    ports:
+      # 127.0.0.1 keeps the configuration page off your network. Don't change this to 0.0.0.0.
+      - "127.0.0.1:${CONFIG_PORT:-8097}:8095"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m

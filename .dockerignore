@@ -1,0 +1,7 @@
+*
+!lib/
+!site/
+!admin/
+!build.mjs
+!server.mjs
+!admin.mjs

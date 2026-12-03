@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hockey Team Tracker</title>
+  <script>document.write('<link rel="stylesheet" href="styles.css?v=' + Date.now() + '" />');</script>
+  <noscript><link rel="stylesheet" href="styles.css" /></noscript>
+</head>
+<body>
+  <div class="team-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+  <header class="top">
+    <div class="brand">
+      <img id="team-logo" src="" alt="" width="56" height="56" hidden />
+      <div>
+        <h1 id="team-name">Hockey Team Tracker</h1>
+        <p class="sub" id="season-label">Season tracker</p>
+      </div>
+    </div>
+    <p class="updated" id="updated"></p>
+  </header>
+
+  <main>
+    <section class="strip" id="strip" aria-label="Season stats"></section>
+    <section class="splits" id="splits" aria-label="Record splits and points pace"></section>
+
+    <div class="grid">
+      <section class="card" id="last-game">
+        <h2>Last Game</h2>
+        <div id="last-game-body"></div>
+      </section>
+
+      <section class="card" id="schedule">
+        <h2>Next 2 Weeks</h2>
+        <div id="schedule-body"></div>
+      </section>
+    </div>
+
+    <div class="grid" id="graphs">
+      <section class="card">
+        <div class="card-head">
+          <h2>Points &amp; Goal Diff</h2>
+          <p class="hint">Running per-game averages</p>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-results" aria-label="Points per game and goal differential per game" role="img"></canvas></div>
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2>Shots &amp; Goals</h2>
+          <p class="hint">Running per-game averages</p>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-offense" aria-label="Shots per game and goals per game" role="img"></canvas></div>
+      </section>
+    </div>
+
+    <section class="card hidden" id="playoffs">
+      <h2>Playoff Bracket</h2>
+      <div id="playoffs-body"></div>
+    </section>
+
+    <div class="grid">
+      <section class="card" id="injuries">
+        <h2>Injury List</h2>
+        <div id="injuries-body"></div>
+      </section>
+
+      <section class="card" id="transactions">
+        <h2>Recent Transactions</h2>
+        <div id="transactions-body"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <h2>Sources</h2>
+    <ul id="sources"></ul>
+  </footer>
+
+  <script>
+    // Cache-busting loader: some CDNs (e.g. Cloudflare's browser-cache TTL) override no-cache headers,
+    // so local files get a per-load version and visitors always see the latest refresh.
+    (function () {
+      var v = Date.now();
+      var files = ['https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js', 'theme.js?v=' + v, 'data.js?v=' + v, 'app.js?v=' + v];
+      (function next(i) {
+        if (i >= files.length) return;
+        var s = document.createElement('script');
+        s.src = files[i];
+        s.onload = s.onerror = function () { next(i + 1); };
+        document.body.appendChild(s);
+      })(0);
+    })();
+  </script>
+</body>
+</html>

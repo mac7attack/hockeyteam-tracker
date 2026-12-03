@@ -1,0 +1,610 @@
+[
+  {
+    "abbrev": "ANA",
+    "name": "Anaheim Ducks",
+    "place": "Anaheim",
+    "common": "Ducks",
+    "colors": [
+      "#FC4C02",
+      "#B9975B",
+      "#000000"
+    ],
+    "nhlSlug": "ducks",
+    "espnId": "25",
+    "espnAbbrev": "ana",
+    "youtube": {
+      "channelId": "UCM7xcVV9BAWEOuiXi0_wqWw",
+      "handle": "@AnaheimDucks"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "BOS",
+    "name": "Boston Bruins",
+    "place": "Boston",
+    "common": "Bruins",
+    "colors": [
+      "#FFB81C",
+      "#000000",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "bruins",
+    "espnId": "1",
+    "espnAbbrev": "bos",
+    "youtube": {
+      "channelId": "UCeNx7hBcFlZ4OXkd-18hJ-g",
+      "handle": "@BostonBruinsNHL"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "BUF",
+    "name": "Buffalo Sabres",
+    "place": "Buffalo",
+    "common": "Sabres",
+    "colors": [
+      "#003087",
+      "#FFB81C",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "sabres",
+    "espnId": "2",
+    "espnAbbrev": "buf",
+    "youtube": {
+      "channelId": "UCygaJ2FHLv2HkmGua22dDYg",
+      "handle": "@BuffaloSabres"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "CGY",
+    "name": "Calgary Flames",
+    "place": "Calgary",
+    "common": "Flames",
+    "colors": [
+      "#C8102E",
+      "#F1BE48",
+      "#111111"
+    ],
+    "nhlSlug": "flames",
+    "espnId": "3",
+    "espnAbbrev": "cgy",
+    "youtube": {
+      "channelId": "UCFQqBMe3HSg6ltl09MlLHcQ",
+      "handle": "@NHLFlames"
+    },
+    "country": "CA"
+  },
+  {
+    "abbrev": "CAR",
+    "name": "Carolina Hurricanes",
+    "place": "Carolina",
+    "common": "Hurricanes",
+    "colors": [
+      "#CE1126",
+      "#000000",
+      "#A2AAAD"
+    ],
+    "nhlSlug": "hurricanes",
+    "espnId": "7",
+    "espnAbbrev": "car",
+    "youtube": {
+      "channelId": "UCsjx7L3gOJJYxmaEMiwxvVQ",
+      "handle": "@CarolinaHurricanes"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "CHI",
+    "name": "Chicago Blackhawks",
+    "place": "Chicago",
+    "common": "Blackhawks",
+    "colors": [
+      "#CF0A2C",
+      "#000000",
+      "#FFD100"
+    ],
+    "nhlSlug": "blackhawks",
+    "espnId": "4",
+    "espnAbbrev": "chi",
+    "youtube": {
+      "channelId": "UC-eEFwGhQy3BGHYKp92KG1A",
+      "handle": "@blackhawks"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "COL",
+    "name": "Colorado Avalanche",
+    "place": "Colorado",
+    "common": "Avalanche",
+    "colors": [
+      "#6F263D",
+      "#236192",
+      "#A2AAAD"
+    ],
+    "nhlSlug": "avalanche",
+    "espnId": "17",
+    "espnAbbrev": "col",
+    "youtube": {
+      "channelId": "UCM715eqbBCk1JE4zlAwYLqw",
+      "handle": "@ColoradoAvalanche"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "CBJ",
+    "name": "Columbus Blue Jackets",
+    "place": "Columbus",
+    "common": "Blue Jackets",
+    "colors": [
+      "#002654",
+      "#CE1126",
+      "#A4A9AD"
+    ],
+    "nhlSlug": "bluejackets",
+    "espnId": "29",
+    "espnAbbrev": "cbj",
+    "youtube": {
+      "channelId": "UCxdPjcb73fJilPpcRxgzi3A",
+      "handle": "@BlueJacketsNHL"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "DAL",
+    "name": "Dallas Stars",
+    "place": "Dallas",
+    "common": "Stars",
+    "colors": [
+      "#006847",
+      "#8F8F8C",
+      "#111111"
+    ],
+    "nhlSlug": "stars",
+    "espnId": "9",
+    "espnAbbrev": "dal",
+    "youtube": {
+      "channelId": "UCxfgTxo6HUmnZkxHWFV5T-A",
+      "handle": "@dallasstars"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "DET",
+    "name": "Detroit Red Wings",
+    "place": "Detroit",
+    "common": "Red Wings",
+    "colors": [
+      "#CE1126",
+      "#FFFFFF",
+      "#000000"
+    ],
+    "nhlSlug": "redwings",
+    "espnId": "5",
+    "espnAbbrev": "det",
+    "youtube": {
+      "channelId": "UCj_N4nmrUUiYd0_Vn5_as_w",
+      "handle": "@OfficialRedWings"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "EDM",
+    "name": "Edmonton Oilers",
+    "place": "Edmonton",
+    "common": "Oilers",
+    "colors": [
+      "#041E42",
+      "#FF4C00",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "oilers",
+    "espnId": "6",
+    "espnAbbrev": "edm",
+    "youtube": {
+      "channelId": "UCyfbxrAcT9w7pHvDeYCtc0Q",
+      "handle": "@edmontonoilers"
+    },
+    "country": "CA"
+  },
+  {
+    "abbrev": "FLA",
+    "name": "Florida Panthers",
+    "place": "Florida",
+    "common": "Panthers",
+    "colors": [
+      "#041E42",
+      "#C8102E",
+      "#B9975B"
+    ],
+    "nhlSlug": "panthers",
+    "espnId": "26",
+    "espnAbbrev": "fla",
+    "youtube": {
+      "channelId": "UCSSc4wVk6telelb58RrLYdg",
+      "handle": "@flapanthers"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "LAK",
+    "name": "Los Angeles Kings",
+    "place": "Los Angeles",
+    "common": "Kings",
+    "colors": [
+      "#111111",
+      "#A2AAAD",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "kings",
+    "espnId": "8",
+    "espnAbbrev": "la",
+    "youtube": {
+      "channelId": "UCP1bDIMe-hTC2nJprRJHtRg",
+      "handle": "@lakings"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "MIN",
+    "name": "Minnesota Wild",
+    "place": "Minnesota",
+    "common": "Wild",
+    "colors": [
+      "#154734",
+      "#A6192E",
+      "#EAAA00"
+    ],
+    "nhlSlug": "wild",
+    "espnId": "30",
+    "espnAbbrev": "min",
+    "youtube": {
+      "channelId": "UCQRr7SxnnndFYuuRUtOIEnA",
+      "handle": "@mnwild"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "MTL",
+    "name": "Montréal Canadiens",
+    "place": "Montréal",
+    "common": "Canadiens",
+    "colors": [
+      "#AF1E2D",
+      "#192168",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "canadiens",
+    "espnId": "10",
+    "espnAbbrev": "mtl",
+    "youtube": {
+      "channelId": "UCy8mtXf-Lxkyl6I6HMAq6-g",
+      "handle": "@canadiensmtl"
+    },
+    "country": "CA"
+  },
+  {
+    "abbrev": "NSH",
+    "name": "Nashville Predators",
+    "place": "Nashville",
+    "common": "Predators",
+    "colors": [
+      "#FFB81C",
+      "#041E42",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "predators",
+    "espnId": "27",
+    "espnAbbrev": "nsh",
+    "youtube": {
+      "channelId": "UCnFXrrRYVwI82BrrFvBxg0w",
+      "handle": "@NashvillePredatorsNHL"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "NJD",
+    "name": "New Jersey Devils",
+    "place": "New Jersey",
+    "common": "Devils",
+    "colors": [
+      "#CE1126",
+      "#000000",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "devils",
+    "espnId": "11",
+    "espnAbbrev": "nj",
+    "youtube": {
+      "channelId": "UCTB0WLJJBDRFxtqPLndvw6g",
+      "handle": "@njdevils"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "NYI",
+    "name": "New York Islanders",
+    "place": "NY Islanders",
+    "common": "Islanders",
+    "colors": [
+      "#00539B",
+      "#F47D30",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "islanders",
+    "espnId": "12",
+    "espnAbbrev": "nyi",
+    "youtube": {
+      "channelId": "UC33CtnOXm7fyNVGmT_3UcMA",
+      "handle": "@NY_Islanders"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "NYR",
+    "name": "New York Rangers",
+    "place": "NY Rangers",
+    "common": "Rangers",
+    "colors": [
+      "#0038A8",
+      "#CE1126",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "rangers",
+    "espnId": "13",
+    "espnAbbrev": "nyr",
+    "youtube": {
+      "channelId": "UCXlX2t7ziIJpZQWZcrHGnow",
+      "handle": "@nyrangers"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "OTT",
+    "name": "Ottawa Senators",
+    "place": "Ottawa",
+    "common": "Senators",
+    "colors": [
+      "#DA1A32",
+      "#000000",
+      "#B79257"
+    ],
+    "nhlSlug": "senators",
+    "espnId": "14",
+    "espnAbbrev": "ott",
+    "youtube": {
+      "channelId": "UCtgGJaIlIzYE2Ney_P2ps9w",
+      "handle": "@OttawaSenatorsNHL"
+    },
+    "country": "CA"
+  },
+  {
+    "abbrev": "PHI",
+    "name": "Philadelphia Flyers",
+    "place": "Philadelphia",
+    "common": "Flyers",
+    "colors": [
+      "#F74902",
+      "#000000",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "flyers",
+    "espnId": "15",
+    "espnAbbrev": "phi",
+    "youtube": {
+      "channelId": "UCr6jSk2_SLOmjCG-3GeIStw",
+      "handle": "@PhiladelphiaFlyers"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "PIT",
+    "name": "Pittsburgh Penguins",
+    "place": "Pittsburgh",
+    "common": "Penguins",
+    "colors": [
+      "#000000",
+      "#FCB514",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "penguins",
+    "espnId": "16",
+    "espnAbbrev": "pit",
+    "youtube": {
+      "channelId": "UCykaXC_7OKsseaCnnq1bF-A",
+      "handle": "@penguins"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "SJS",
+    "name": "San Jose Sharks",
+    "place": "San Jose",
+    "common": "Sharks",
+    "colors": [
+      "#006D75",
+      "#EA7200",
+      "#000000"
+    ],
+    "nhlSlug": "sharks",
+    "espnId": "18",
+    "espnAbbrev": "sj",
+    "youtube": {
+      "channelId": "UCxQ6TOrK5RtG1Rt3GI02EJA",
+      "handle": "@sanjosesharks"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "SEA",
+    "name": "Seattle Kraken",
+    "place": "Seattle",
+    "common": "Kraken",
+    "colors": [
+      "#001628",
+      "#99D9D9",
+      "#E9072B"
+    ],
+    "nhlSlug": "kraken",
+    "espnId": "124292",
+    "espnAbbrev": "sea",
+    "youtube": {
+      "channelId": "UCxspiBq2xf5pLjz9_NMjoyw",
+      "handle": "@SeattleKraken"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "STL",
+    "name": "St. Louis Blues",
+    "place": "St. Louis",
+    "common": "Blues",
+    "colors": [
+      "#002F87",
+      "#FCB514",
+      "#041E42"
+    ],
+    "nhlSlug": "blues",
+    "espnId": "19",
+    "espnAbbrev": "stl",
+    "youtube": {
+      "channelId": "UCtN4OcxSgiJhDMPXo5A5Gqg",
+      "handle": "@StLouisBlues"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "TBL",
+    "name": "Tampa Bay Lightning",
+    "place": "Tampa Bay",
+    "common": "Lightning",
+    "colors": [
+      "#002868",
+      "#FFFFFF",
+      "#000000"
+    ],
+    "nhlSlug": "lightning",
+    "espnId": "20",
+    "espnAbbrev": "tb",
+    "youtube": {
+      "channelId": "UCgC7zVCS9UJg-ziFINnwzyA",
+      "handle": "@TBLightningNHL"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "TOR",
+    "name": "Toronto Maple Leafs",
+    "place": "Toronto",
+    "common": "Maple Leafs",
+    "colors": [
+      "#00205B",
+      "#FFFFFF",
+      "#000000"
+    ],
+    "nhlSlug": "mapleleafs",
+    "espnId": "21",
+    "espnAbbrev": "tor",
+    "youtube": {
+      "channelId": "UCMrpTL3zZyNA5S1p9B3FhWg",
+      "handle": "@TorontoMapleLeafs"
+    },
+    "country": "CA"
+  },
+  {
+    "abbrev": "UTA",
+    "name": "Utah Mammoth",
+    "place": "Utah",
+    "common": "Mammoth",
+    "colors": [
+      "#010101",
+      "#6CACE4",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "mammoth",
+    "espnId": "129764",
+    "espnAbbrev": "utah",
+    "youtube": {
+      "channelId": "UCT0uj5F-RnIAqkp0XLSMaqg",
+      "handle": "@UtahMammoth"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "VAN",
+    "name": "Vancouver Canucks",
+    "place": "Vancouver",
+    "common": "Canucks",
+    "colors": [
+      "#00205B",
+      "#00843D",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "canucks",
+    "espnId": "22",
+    "espnAbbrev": "van",
+    "youtube": {
+      "channelId": "UCr-FENk9ztCt4cBLbL5pI-w",
+      "handle": "@Canucks1970"
+    },
+    "country": "CA"
+  },
+  {
+    "abbrev": "VGK",
+    "name": "Vegas Golden Knights",
+    "place": "Vegas",
+    "common": "Golden Knights",
+    "colors": [
+      "#B4975A",
+      "#333F42",
+      "#C8102E"
+    ],
+    "nhlSlug": "goldenknights",
+    "espnId": "37",
+    "espnAbbrev": "vgk",
+    "youtube": {
+      "channelId": "UCyUzGmp1kAmlkNUzAqW9xJw",
+      "handle": "@vegasgoldenknights"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "WSH",
+    "name": "Washington Capitals",
+    "place": "Washington",
+    "common": "Capitals",
+    "colors": [
+      "#041E42",
+      "#C8102E",
+      "#FFFFFF"
+    ],
+    "nhlSlug": "capitals",
+    "espnId": "23",
+    "espnAbbrev": "wsh",
+    "youtube": {
+      "channelId": "UCAX21FrzWy76WBRtOX1LgbA",
+      "handle": "@Capitals"
+    },
+    "country": "US"
+  },
+  {
+    "abbrev": "WPG",
+    "name": "Winnipeg Jets",
+    "place": "Winnipeg",
+    "common": "Jets",
+    "colors": [
+      "#041E42",
+      "#004C97",
+      "#AC162C"
+    ],
+    "nhlSlug": "jets",
+    "espnId": "28",
+    "espnAbbrev": "wpg",
+    "youtube": {
+      "channelId": "UCRaSe1OUiCAsgFJy8tWAPBw",
+      "handle": "@NHLJets"
+    },
+    "country": "CA"
+  }
+]
