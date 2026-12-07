@@ -94,6 +94,18 @@ node server.mjs     # stats page on http://localhost:8080, plus the daily refres
 
 `node build.mjs` runs one refresh immediately. Without Docker, the Page Update time uses the computer's time zone.
 
+## Change Notes
+
+### 2026-12-07
+- **Record & Milestone Tracker:** Track up to 5 players (skaters or goalies) or the head coach on the selected team toward career, franchise, season, or playoff milestones. Pick people, record types, target numbers (with live current totals), and optional custom labels on the configuration page; progress bars and projected pace estimates appear in a new **Milestone Watch** section above Last Game.
+- **Streamlined data refresh:** Deduplicated the `/standings/now` request, parallelized independent data fetches, extracted shared NHL/Records API lookups into `lib/nhl.mjs`, and made fallback cache writes atomic.
+- **Auto-refresh on milestone updates:** Saving milestone changes on the configuration page triggers an immediate refresh just like changing teams.
+- **Docs & config cleanup:** Consolidated agent docs into `AGENTS.md` (with `CLAUDE.md` pointing to it) and added `.env.example`.
+
+### 2026-12-03
+- **Initial release:** Self-hosted season dashboard for all 32 NHL teams with team-colored theming, stat strip and splits, Last Game summary with YouTube highlights, Next 2 Weeks schedule, season graphs, injuries, transactions, playoff bracket, daily scheduler, and localhost-only configuration page.
+- Added `PUID`/`PGID` support for Linux Docker installs.
+
 ## License
 
 MIT. Not affiliated with the NHL, ESPN, YouTube or any team; team names, logos and colors belong to their owners.
