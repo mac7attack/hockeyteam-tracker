@@ -38,6 +38,15 @@
         <p class="help">The stats page refreshes once a day at this time. If the computer is off then, it refreshes as soon as it’s back.</p>
       </div>
 
+      <div class="field milestones-field">
+        <div class="field-head">
+          <label>Record &amp; Milestone Trackers</label>
+          <button type="button" class="btn-add" id="add-milestone" disabled>+ Add tracker</button>
+        </div>
+        <p class="help">Optional. Track up to <span id="max-milestones">5</span> players or the head coach on the selected team toward an NHL milestone. Shown above Last Game on the stats page.</p>
+        <div id="milestones-list" class="milestones-list"></div>
+      </div>
+
       <div class="actions">
         <button type="submit" class="primary" id="save">Save</button>
         <button type="button" id="refresh">Refresh now</button>

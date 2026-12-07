@@ -5,6 +5,7 @@ A self-hosted season dashboard for any NHL team. Pick your team on a local confi
 ## What's on the stats page
 
 - **Stat strip:** record, points, goal differential, division rank, NHL rank and streak; goals for, goals against, power-play goals, short-handed goals, PP% and PK%, each with its NHL rank; home, road and last-10 records and the 82-game points pace
+- **Milestone Watch (optional):** appears above Last Game when configured on the settings page; tracks up to 5 players or the head coach on the selected team toward a target number (career, franchise, season or playoff stats) with a progress bar and projected pace
 - **Last Game:** score, date, home/away, shots, a **Game Highlights** button, Notable Achievements (hat tricks, shutouts, player point streaks of 3+ games, team win and point streaks, milestones from the NHL.com game recap), Three Stars and a goal-by-goal Scoring Summary
 - **Next 2 Weeks:** date, time (in the viewer's time zone), opponent, home/away, arena and TV (national networks in the team's country plus the team's regional networks)
 - **Season graphs:** running Points/Game and Goal Diff/Game; Shots/Game and Goals/Game
@@ -19,7 +20,8 @@ Opens only on the computer running the containers: http://localhost:8097
 
 - **Team:** all 32 NHL teams. The three blocks next to the dropdown show the team's three main colors and update as you pick.
 - **Page Update time:** 12 AM to 11 PM, in the time zone set by `TZ` (below). If the tracker isn't running at that time (for example, the computer was off), the refresh runs as soon as it starts again.
-- **Save** stores the settings. When the team changes, the stats page refreshes right away, usually within 20 seconds.
+- **Record & Milestone Trackers (optional):** add up to 5 trackers for the selected team's head coach or active skaters/goalies. Pick a person, record type (career, franchise, season or playoff), target number (with the current total shown live as a hint) and an optional custom label.
+- **Save** stores the settings. When the team or tracked milestones change, the stats page refreshes right away, usually within 20 seconds.
 - **Refresh now** runs a refresh within 15 seconds without waiting for the daily time.
 - **Last refresh** shows whether the latest refresh worked, its details and when the next daily refresh is due.
 
@@ -69,7 +71,8 @@ The link is chosen when the page refreshes, so a video posted after the daily re
 
 | Section | Source |
 |---|---|
-| Scores, schedule, TV, standings, graphs, Three Stars, scoring | NHL API (`api-web.nhle.com`); final boxscores are cached in `data/cache/boxscores/` |
+| Scores, schedule, TV, standings, graphs, Three Stars, scoring, rosters, player stats | NHL API (`api-web.nhle.com`); final boxscores are cached in `data/cache/boxscores/` |
+| Head coach career and franchise records | NHL Records API (`records.nhl.com`) |
 | PP/SH goals, PP% and PK% with ranks | NHL stats API (`api.nhle.com/stats`) |
 | Milestones | The NHL.com game recap |
 | Injuries, transactions | ESPN's public NHL data |

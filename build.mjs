@@ -6,13 +6,11 @@
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { DATA_DIR, readConfig, teamByAbbrev } from './lib/config.mjs';
+import { DATA_DIR, readConfig, teamByAbbrev, writeJsonAtomic } from './lib/config.mjs';
+import { NHL, NHL_STATS, FORGE, ESPN, get, resolveMilestones } from './lib/nhl.mjs';
 
 const CACHE = join(DATA_DIR, 'cache');
 const BOX_CACHE = join(CACHE, 'boxscores');
-const NHL = 'https://api-web.nhle.com/v1';
-const FORGE = 'https://forge-dapi.d3.nhle.com/v2/content/en-us';
-const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl';
 const NHL_YT_CHANNEL = 'UCqFMzb-4AUf6WAIbl132QKA'; // the league's channel, used when the team hasn't posted highlights
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -22,19 +20,6 @@ const TEAM = T?.abbrev;
 let SEASON = '';
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
-
-async function get(url, type = 'json', tries = 3) {
-  for (let i = 1; ; i++) {
-    try {
-      const res = await fetch(url, { headers: { 'User-Agent': 'hockeyteam-tracker/1.0 (self-hosted dashboard)' } });
-      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-      return type === 'json' ? await res.json() : await res.text();
-    } catch (err) {
-      if (i >= tries) throw new Error(`GET ${url} failed: ${err.message}`);
-      await new Promise((r) => setTimeout(r, 1000 * i));
-    }
-  }
-}
 
 const isFinal = (g) => g.gameState === 'OFF' || g.gameState === 'FINAL';
 const isSeasonGame = (g) => String(g.season) === SEASON && (g.gameType === 2 || g.gameType === 3);
@@ -336,9 +321,8 @@ function upcoming(schedule) {
     });
 }
 
-async function standings() {
-  const s = await get(`${NHL}/standings/now`);
-  const c = s.standings.find((t) => t.teamAbbrev.default === TEAM);
+function standingsFrom(raw) {
+  const c = raw.standings.find((t) => t.teamAbbrev.default === TEAM);
   return {
     asOf: c.date,
     gamesPlayed: c.gamesPlayed,
@@ -365,11 +349,11 @@ function leagueRank(rows, ourId, value, lowerIsBetter = false) {
 }
 
 // Second stat row: GF/GA (standings, so they match the Goal Diff box) and special teams (NHL stats API).
-async function teamStats(teamId) {
-  const STATS = 'https://api.nhle.com/stats/rest/en/team';
+async function teamStats(teamId, rawStandings) {
+  const STATS = `${NHL_STATS}/team`;
   const q = `cayenneExp=seasonId=${SEASON}%20and%20gameTypeId=2&limit=50`;
   const [st, summary, pp, pk] = await Promise.all([
-    get(`${NHL}/standings/now`),
+    rawStandings ? Promise.resolve(rawStandings) : get(`${NHL}/standings/now`),
     get(`${STATS}/summary?${q}`),
     get(`${STATS}/powerplay?${q}`),
     get(`${STATS}/penaltykill?${q}`),
@@ -473,7 +457,13 @@ async function main() {
   const anyGame = schedule.games[0];
   const teamId = anyGame ? (anyGame.homeTeam.abbrev === TEAM ? anyGame.homeTeam.id : anyGame.awayTeam.id) : null;
   log(`Fetching ${played.length} boxscores...`);
-  const boxes = await mapLimit(played, 6, (g) => boxscore(g.id));
+  const [boxes, rawStandings] = await Promise.all([
+    mapLimit(played, 6, (g) => boxscore(g.id)),
+    get(`${NHL}/standings/now`).catch((err) => {
+      log('[standings] failed — keeping previous data:', err.message);
+      return null;
+    }),
+  ]);
   const results = boxes.map(gameResult);
 
   const regular = results.filter((r) => r.gameType === 2);
@@ -506,6 +496,20 @@ async function main() {
     };
   });
 
+  const teamLogo = `https://assets.nhle.com/logos/nhl/svg/${T.abbrev}_dark.svg`;
+  const standingsData = rawStandings ? await section('standings', prev, () => standingsFrom(rawStandings)) : prev?.standings ?? null;
+
+  const [lastGameData, teamStatsData, injuriesData, transactionsData, playoffsData, milestonesData] = await Promise.all([
+    results.length ? section('lastGame', prev, () => buildLastGame(results, boxes)) : null,
+    teamId ? section('teamStats', prev, () => teamStats(teamId, rawStandings)) : null,
+    section('injuries', prev, () => injuries(boxes.at(-1))),
+    section('transactions', prev, transactions),
+    playoffBracket(endYear),
+    config.milestones?.length
+      ? section('milestones', prev, () => resolveMilestones(config.milestones, { teamAbbrev: TEAM, teamLogo, standings: standingsData, schedule }))
+      : [],
+  ]);
+
   const data = {
     generatedAt: new Date().toISOString(),
     season: `${SEASON.slice(0, 4)}-${SEASON.slice(6)}`,
@@ -514,28 +518,30 @@ async function main() {
       name: T.name,
       common: T.common,
       colors: T.colors,
-      logo: `https://assets.nhle.com/logos/nhl/svg/${T.abbrev}_dark.svg`,
+      logo: teamLogo,
       site: `https://www.nhl.com/${T.nhlSlug}/`,
       espnTransactions: `https://www.espn.com/nhl/team/transactions/_/name/${T.espnAbbrev}`,
       youtube: `https://www.youtube.com/${T.youtube.handle}/videos`,
       youtubeHandle: T.youtube.handle,
     },
-    lastGame: results.length ? await section('lastGame', prev, () => buildLastGame(results, boxes)) : null,
+    lastGame: lastGameData,
     upcoming: upcoming(schedule),
     graph,
-    standings: await section('standings', prev, standings),
-    teamStats: teamId ? await section('teamStats', prev, () => teamStats(teamId)) : null,
-    injuries: await section('injuries', prev, () => injuries(boxes.at(-1))),
-    transactions: await section('transactions', prev, transactions),
-    playoffs: await playoffBracket(endYear),
+    standings: standingsData,
+    teamStats: teamStatsData,
+    injuries: injuriesData,
+    transactions: transactionsData,
+    playoffs: playoffsData,
+    milestones: milestonesData ?? [],
   };
 
-  await writeFile(latest, JSON.stringify(data, null, 2));
+  writeJsonAtomic(latest, data);
   const tmp = join(DATA_DIR, `data.js.${process.pid}.tmp`);
   await writeFile(tmp, `window.TRACKER_DATA = ${JSON.stringify(data)};\n`);
   await rename(tmp, join(DATA_DIR, 'data.js'));
+  const mNote = data.milestones.length ? `; ${data.milestones.length} tracked` : '';
   log(
-    `Done. ${TEAM}: last game ${data.lastGame?.date ?? '—'} vs ${data.lastGame?.opp ?? '—'} (highlights ${data.lastGame?.highlights?.posted ? 'found' : 'not posted yet'}); ${data.upcoming.length} upcoming; ${data.injuries?.length ?? 0} out injured.`,
+    `Done. ${TEAM}: last game ${data.lastGame?.date ?? '—'} vs ${data.lastGame?.opp ?? '—'} (highlights ${data.lastGame?.highlights?.posted ? 'found' : 'not posted yet'}); ${data.upcoming.length} upcoming; ${data.injuries?.length ?? 0} out injured${mNote}.`,
   );
 }
 

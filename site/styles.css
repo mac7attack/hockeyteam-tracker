@@ -151,11 +151,49 @@ h2 {
   padding: 18px 20px;
   min-width: 0;
 }
-#graph, #playoffs { margin-bottom: 18px; }
+#graph, #playoffs, #milestones { margin-bottom: 18px; }
 .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .hint { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
 .hidden { display: none; }
 .empty { color: var(--muted); margin: 0; }
+
+/* Milestone Watch */
+.milestone-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.milestone-cards.single { grid-template-columns: 1fr; }
+.m-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 15px;
+  min-width: 0;
+}
+.m-card.reached { border-color: rgba(62, 207, 142, 0.45); }
+.m-head { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 12px; }
+.m-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); object-fit: cover; }
+.m-avatar.coach { object-fit: contain; padding: 5px; }
+.m-who { min-width: 0; }
+.m-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; line-height: 1.25; }
+.m-name b { font-size: 15px; font-weight: 700; }
+.m-sub { color: var(--muted); font-size: 12px; }
+.m-title { color: var(--silver); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+.m-nums { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.m-cur { font-size: 22px; font-weight: 800; color: var(--text); }
+.m-tgt { font-size: 14px; font-weight: 600; color: var(--muted); }
+.m-bar {
+  height: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 11px 0 9px;
+}
+.m-fill { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.m-card.reached .m-fill { background: var(--win); }
+.m-foot { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.m-rem b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.m-pct { font-variant-numeric: tabular-nums; }
+.m-pace { font-variant-numeric: tabular-nums; }
+.m-pace b { color: var(--accent-hot); font-weight: 600; }
 
 /* Last game */
 .score-row {
@@ -276,4 +314,8 @@ footer a { color: var(--silver); }
   .game img { width: 28px; height: 28px; }
   .tv { grid-column: 1 / -1; justify-content: flex-start; }
   .chart-wrap { height: 280px; }
+  .milestone-cards { grid-template-columns: 1fr; }
+  .m-head { grid-template-columns: 36px 1fr; }
+  .m-avatar { width: 36px; height: 36px; }
+  .m-nums { grid-column: 1 / -1; text-align: left; }
 }

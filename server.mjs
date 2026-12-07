@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile, stat, appendFile, unlink } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, sep } from 'node:path';
 import { ROOT, DATA_DIR, STATUS_FILE, REFRESH_FLAG, CONFIG_FILE, readConfig, readJson, writeJsonAtomic, hourLabel } from './lib/config.mjs';
 
 const SITE = join(ROOT, 'site');
@@ -33,7 +33,7 @@ createServer(async (req, res) => {
   }
   if (path === 'healthz') return res.writeHead(200, { 'Content-Type': 'text/plain' }).end('ok');
   const file = path === 'data.js' ? join(DATA_DIR, 'data.js') : join(SITE, path || 'index.html');
-  if (path !== 'data.js' && !file.startsWith(SITE)) return res.writeHead(403).end();
+  if (path !== 'data.js' && file !== SITE && !file.startsWith(SITE + sep)) return res.writeHead(403).end();
   try {
     const body = await readFile(file);
     res.writeHead(200, { ...HEADERS, 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' });

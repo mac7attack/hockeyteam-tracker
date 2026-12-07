@@ -120,6 +120,42 @@
     return `<h3 class="section-title">Scoring Summary</h3><div class="scoring">${rows}${so}</div>`;
   }
 
+  // ---- Milestone Watch (above Last Game; hidden when none configured) ----
+  const milestones = D.milestones || [];
+  if (milestones.length) {
+    $('milestones').classList.remove('hidden');
+    $('milestones-body').innerHTML = `<div class="milestone-cards ${milestones.length === 1 ? 'single' : ''}">${milestones
+      .map((m) => {
+        const sub = m.isCoach ? 'Head Coach' : [m.number != null ? `#${m.number}` : '', m.position].filter(Boolean).join(' · ');
+        const statusHtml = m.reached
+          ? `<span class="pill win">Milestone Reached</span>`
+          : `<b>${esc(m.remaining.toLocaleString('en-US'))} to go</b> <span class="m-pct">· ${esc(m.pct.toFixed(1))}%</span>`;
+        const paceHtml = m.pace?.etaText
+          ? `<span class="m-pace"><b>${esc(m.pace.etaText)}</b>${m.pace.rateText ? ` <span>${esc(m.pace.rateText)}</span>` : ''}</span>`
+          : '';
+        return `<article class="m-card ${m.reached ? 'reached' : ''}">
+          <div class="m-head">
+            <img class="m-avatar ${m.isCoach ? 'coach' : ''}" src="${esc(m.headshot)}" alt="" loading="lazy" />
+            <div class="m-who">
+              <div class="m-name"><b>${esc(m.name)}</b>${sub ? `<span class="m-sub">${esc(sub)}</span>` : ''}</div>
+              <div class="m-title">${esc(m.title)}</div>
+            </div>
+            <div class="m-nums" aria-label="${esc(m.current)} of ${esc(m.target)}">
+              <span class="m-cur">${esc(m.current.toLocaleString('en-US'))}</span><span class="m-tgt"> / ${esc(m.target.toLocaleString('en-US'))}</span>
+            </div>
+          </div>
+          <div class="m-bar" role="progressbar" aria-valuenow="${esc(m.current)}" aria-valuemin="0" aria-valuemax="${esc(m.target)}" aria-label="${esc(m.name)} ${esc(m.title)}">
+            <span class="m-fill" style="width:${Math.max(0, Math.min(100, m.pct))}%"></span>
+          </div>
+          <div class="m-foot">
+            <span class="m-rem">${statusHtml}</span>
+            ${paceHtml}
+          </div>
+        </article>`;
+      })
+      .join('')}</div>`;
+  }
+
   // ---- Last game ----
   const g = D.lastGame;
   if (g) {
@@ -294,6 +330,7 @@
     [`${T.site.replace(/^https:\/\/www\./, '').replace(/\/$/, '')} — team site`, T.site],
   ];
   if (g && g.recap && g.recap.url) sources.push([`NHL.com game review: “${g.recap.headline}”`, g.recap.url]);
+  if (milestones.some((m) => m.isCoach)) sources.push(['NHL Records API (records.nhl.com) — head coach career and franchise records', 'https://records.nhl.com/records/coach-records']);
   sources.push(
     ['ESPN NHL injury report', 'https://www.espn.com/nhl/injuries'],
     [`ESPN ${T.common} transactions report`, T.espnTransactions],
