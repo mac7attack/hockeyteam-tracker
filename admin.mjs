@@ -34,6 +34,7 @@ const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/admin.js': ['admin.js', 'text/javascript; charset=utf-8'],
   '/admin.css': ['admin.css', 'text/css; charset=utf-8'],
+  '/icon.svg': ['../site/icon.svg', 'image/svg+xml'],
   '/theme.js': ['../site/theme.js', 'text/javascript; charset=utf-8'],
 };
 const HEADERS = {

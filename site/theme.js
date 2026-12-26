@@ -20,9 +20,10 @@
     return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * amount).toString(16).padStart(2, '0')).join('');
   };
   // Lighten a dark color until it reads on the panel (navy -> a brighter navy, black -> grey).
-  const readable = (hex) => {
+  // 3 is enough for bars and buttons; words need 4.5, measured on the lighter panel.
+  const readable = (hex, min = 3, on = PANEL) => {
     let c = hex;
-    for (let i = 0; i < 12 && contrast(c, PANEL) < 3; i++) c = mix(c, '#ffffff', 0.12);
+    for (let i = 0; i < 12 && contrast(c, on) < min; i++) c = mix(c, '#ffffff', 0.12);
     return c;
   };
   const isNeutral = (hex) => {
@@ -43,6 +44,7 @@
       c2: list[1] || list[0],
       c3: list[2] || list[1] || list[0],
       accent,
+      accentText: readable(accent, 4.5, '#1e2128'),
       accentHot: mix(accent, '#ffffff', 0.15),
       accent2: second,
       onAccent: contrast('#ffffff', accent) >= 3 ? '#ffffff' : '#111111',
@@ -57,6 +59,7 @@
     set('--c2', t.c2);
     set('--c3', t.c3);
     set('--accent', t.accent);
+    set('--accent-text', t.accentText);
     set('--accent-hot', t.accentHot);
     set('--accent-2', t.accent2);
     set('--on-accent', t.onAccent);

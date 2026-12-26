@@ -6,6 +6,7 @@
   --text: #f2f3f5;
   --muted: #9aa0ab;
   --accent: #8b93a1;
+  --accent-text: #a3aab6;
   --on-accent: #ffffff;
   --ok: #3ecf8e;
   --err: #ff6b6b;
@@ -56,7 +57,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
   border: 1px solid rgba(255, 255, 255, 0.25);
   background: repeating-linear-gradient(45deg, var(--panel-2) 0 6px, var(--line) 6px 12px);
 }
-.swatch code { font-size: 11px; color: var(--muted); min-height: 1.4em; }
+.swatch code { font-size: 12px; color: var(--muted); min-height: 1.4em; }
 .help { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
 .milestones-field { padding-top: 16px; border-top: 1px solid var(--line); }
 .milestones-list { display: grid; gap: 12px; margin-top: 12px; }
@@ -74,7 +75,7 @@ select:focus-visible, input:focus-visible, button:focus-visible, a:focus-visible
 .m-field label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
 .m-field .opt { font-weight: 400; opacity: 0.8; }
 .m-field select, .m-field input { width: 100%; min-width: 0; background: var(--panel); padding: 8px 10px; font-size: 14px; }
-.m-hint { margin: 8px 0 0; font-size: 12.5px; color: var(--accent); min-height: 1.3em; }
+.m-hint { margin: 8px 0 0; font-size: 13px; color: var(--accent-text); min-height: 1.3em; }
 .btn-add { padding: 6px 12px; font-size: 13px; }
 .btn-remove { padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--muted); background: transparent; border-color: var(--line); }
 .btn-remove:hover { color: var(--err); border-color: var(--err); }
@@ -104,4 +105,10 @@ dd { margin: 0; }
 @media (max-width: 560px) {
   select, input[type="number"], input[type="text"] { min-width: 0; width: 100%; }
   .milestone-grid { grid-template-columns: 1fr; }
+}
+
+/* Fingers need bigger targets than a mouse; 16px stops iPhones zooming in on a field. */
+@media (pointer: coarse) {
+  button { min-height: 44px; }
+  select, input[type="number"], input[type="text"], .m-field select, .m-field input { min-height: 44px; font-size: 16px; }
 }
