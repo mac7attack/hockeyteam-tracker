@@ -75,7 +75,12 @@ async function readBody(req) {
 
 createServer(async (req, res) => {
   if (!LOCAL_HOSTS.has(hostOf(req.headers.host ?? ''))) return send(res, 403, { error: 'Open this page at http://localhost.' });
-  const url = new URL(req.url, 'http://localhost');
+  let url;
+  try {
+    url = new URL(req.url, 'http://localhost');
+  } catch {
+    return send(res, 400, { error: 'Bad address' });
+  }
 
   if (req.method === 'GET') {
     if (url.pathname === '/healthz') return send(res, 200, 'ok', 'text/plain');

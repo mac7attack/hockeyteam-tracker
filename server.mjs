@@ -18,6 +18,10 @@ const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'DENY',
+  // Text on the page comes from outside sources, so only our own scripts and Chart.js may run.
+  'Content-Security-Policy':
+    "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/chart.js@4.4.7/; style-src 'self' 'unsafe-inline'; " +
+    "img-src 'self' data: https://assets.nhle.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
 };
 
 const log = (...a) => console.log(new Date().toISOString(), ...a);
@@ -72,10 +76,13 @@ async function runBuild(reason) {
   writeStatus({ state: 'running', team: cfg.team, reason, startedAt, message: null });
   log(`Refresh (${reason}) for ${cfg.team}`);
   const child = spawn(process.execPath, [join(ROOT, 'build.mjs')], { env: process.env, cwd: ROOT });
+  // A stuck refresh would block every later one, so end it after 10 minutes.
+  const timer = setTimeout(() => child.kill('SIGKILL'), 10 * 60 * 1000);
   let output = '';
   child.stdout.on('data', (d) => (output += d));
   child.stderr.on('data', (d) => (output += d));
   const code = await new Promise((resolve) => child.on('close', resolve));
+  clearTimeout(timer);
   running = false;
   await appendFile(LOG_FILE, output).catch(() => {});
   await trimLog();
