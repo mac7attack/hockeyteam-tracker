@@ -349,25 +349,42 @@ function leagueRank(rows, ourId, value, lowerIsBetter = false) {
 }
 
 // Second stat row: GF/GA (standings, so they match the Goal Diff box) and special teams (NHL stats API).
-async function teamStats(teamId, rawStandings) {
+// The two sources are separate, so a problem with the stats API doesn't hold back the goals.
+async function teamStats(teamId, rawStandings, prev) {
+  const { standings } = rawStandings ?? (await get(`${NHL}/standings/now`));
+  const table = standings.map((t) => ({ id: t.teamAbbrev.default, gf: t.goalFor, ga: t.goalAgainst }));
+  const ours = table.find((t) => t.id === TEAM);
+  const goals = {
+    goalsFor: { value: ours.gf, rank: leagueRank(table, TEAM, (r) => r.gf) },
+    goalsAgainst: { value: ours.ga, rank: leagueRank(table, TEAM, (r) => r.ga, true) },
+  };
+  try {
+    return { ...goals, special: { ...(await specialTeams(teamId)), asOf: new Date().toISOString() } };
+  } catch (err) {
+    log('[specialTeams] failed — keeping previous data:', err.message);
+    const before = prev?.teamStats;
+    // Data saved by older versions has these four next to the goals, with no date.
+    const special = before?.special ?? (before?.ppGoals
+      ? { ppGoals: before.ppGoals, shGoals: before.shGoals, ppPct: before.ppPct, pkPct: before.pkPct, asOf: null }
+      : null);
+    return { ...goals, special };
+  }
+}
+
+async function specialTeams(teamId) {
   const STATS = `${NHL_STATS}/team`;
   const q = `cayenneExp=seasonId=${SEASON}%20and%20gameTypeId=2&limit=50`;
-  const [st, summary, pp, pk] = await Promise.all([
-    rawStandings ? Promise.resolve(rawStandings) : get(`${NHL}/standings/now`),
+  const [summary, pp, pk] = await Promise.all([
     get(`${STATS}/summary?${q}`),
     get(`${STATS}/powerplay?${q}`),
     get(`${STATS}/penaltykill?${q}`),
   ]);
-  const table = st.standings.map((t) => ({ id: t.teamAbbrev.default, gf: t.goalFor, ga: t.goalAgainst }));
-  const ours = table.find((t) => t.id === TEAM);
   const pick = (rows) => rows.find((r) => r.teamId === teamId);
   const byTeam = (rows) => rows.map((r) => ({ ...r, id: r.teamId }));
   const S = byTeam(summary.data);
   const P = byTeam(pp.data);
   const K = byTeam(pk.data);
   return {
-    goalsFor: { value: ours.gf, rank: leagueRank(table, TEAM, (r) => r.gf) },
-    goalsAgainst: { value: ours.ga, rank: leagueRank(table, TEAM, (r) => r.ga, true) },
     ppGoals: { value: pick(pp.data).powerPlayGoalsFor, rank: leagueRank(P, teamId, (r) => r.powerPlayGoalsFor) },
     shGoals: { value: pick(pk.data).shGoalsFor, rank: leagueRank(K, teamId, (r) => r.shGoalsFor) },
     ppPct: { value: pick(summary.data).powerPlayPct, rank: leagueRank(S, teamId, (r) => r.powerPlayPct) },
@@ -501,7 +518,7 @@ async function main() {
 
   const [lastGameData, teamStatsData, injuriesData, transactionsData, playoffsData, milestonesData] = await Promise.all([
     results.length ? section('lastGame', prev, () => buildLastGame(results, boxes)) : null,
-    teamId ? section('teamStats', prev, () => teamStats(teamId, rawStandings)) : null,
+    teamId ? section('teamStats', prev, () => teamStats(teamId, rawStandings, prev)) : null,
     section('injuries', prev, () => injuries(boxes.at(-1))),
     section('transactions', prev, transactions),
     playoffBracket(endYear),

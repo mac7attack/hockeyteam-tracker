@@ -49,11 +49,20 @@
       [
         ['Goals For', t.goalsFor.value, t.goalsFor.rank],
         ['Goals Against', t.goalsAgainst.value, t.goalsAgainst.rank],
-        ['PP Goals', t.ppGoals.value, t.ppGoals.rank],
-        ['SH Goals', t.shGoals.value, t.shGoals.rank],
-        ['PP%', pct(t.ppPct.value), t.ppPct.rank],
-        ['PK%', pct(t.pkPct.value), t.pkPct.rank],
       ].forEach(([l, v, r]) => stats.push([l, v, '', r]));
+      const sp = t.special;
+      if (sp) {
+        // Say so when these are older than the rest of the page.
+        const old = !sp.asOf || new Date(D.generatedAt) - new Date(sp.asOf) > 36 * 60 * 60 * 1000;
+        const since = sp.asOf ? new Date(sp.asOf).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'not current';
+        const note = old ? ` (${since})` : '';
+        [
+          ['PP Goals', sp.ppGoals.value, sp.ppGoals.rank],
+          ['SH Goals', sp.shGoals.value, sp.shGoals.rank],
+          ['PP%', pct(sp.ppPct.value), sp.ppPct.rank],
+          ['PK%', pct(sp.pkPct.value), sp.pkPct.rank],
+        ].forEach(([l, v, r]) => stats.push([l + note, v, '', r]));
+      }
     }
     $('strip').innerHTML = stats
       .map(
